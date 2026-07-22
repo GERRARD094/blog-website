@@ -3,13 +3,14 @@ import { getPostsByTag, getAllTags } from '@/lib/posts.server'
 import { BlogCard } from '@/components'
 
 interface TagPageProps {
-  params: {
+  params: Promise<{
     name: string
-  }
+  }>
 }
 
-export default function TagPage({ params }: TagPageProps) {
-  const decodedTag = decodeURIComponent(params.name)
+export default async function TagPage({ params }: TagPageProps) {
+  const { name } = await params
+  const decodedTag = decodeURIComponent(name)
   const posts = getPostsByTag(decodedTag)
 
   return (

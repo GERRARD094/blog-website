@@ -3,13 +3,14 @@ import { getPostsByCategory, getAllCategories } from '@/lib/posts.server'
 import { BlogCard } from '@/components'
 
 interface CategoryPageProps {
-  params: {
+  params: Promise<{
     name: string
-  }
+  }>
 }
 
-export default function CategoryPage({ params }: CategoryPageProps) {
-  const decodedCategory = decodeURIComponent(params.name)
+export default async function CategoryPage({ params }: CategoryPageProps) {
+  const { name } = await params
+  const decodedCategory = decodeURIComponent(name)
   const posts = getPostsByCategory(decodedCategory)
 
   return (
